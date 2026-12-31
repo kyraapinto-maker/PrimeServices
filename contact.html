@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Sheldon Pinto | RE/MAX Convictus Baía</title>
+<meta name="description" content="Contact Sheldon Pinto, real-estate consultant with RE/MAX Convictus Baía, about finding a home in Portugal.">
+<meta name="claude:search" content="Contact Sheldon Pinto, real-estate consultant with RE/MAX Convictus Baía, about finding a home in Portugal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="id"><a class="brand" href="index.html">Sheldon Pinto</a><img src="images/remax.png" width="204" height="60" alt="RE/MAX Convictus Baía"></div>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="contact.html" aria-current="page">Contact</a></nav>
+</div></header>
+<main class="wrap">
+<div class="contact">
+  <div class="stack">
+    <h1>Tell us about your move</h1>
+    <p class="lead">Share your wish list and we'll get back to you shortly!</p>
+  </div>
+  <form id="enquiry">
+    <div class="pair">
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Your contact details<input type="contact" name="contact" autocomplete="contact" required></label>
+    </div>
+    <div class="pair">
+      <label>Preferred area (optional)<input name="area"></label>
+      <label>Budget<select name="budget"><option>Prefer not to say</option><option>Under €500,000</option><option>€500,000 to €1 million</option><option>€1 million to €2 million</option><option>Over €2 million</option></select></label>
+    </div>
+    <label>Your wish list<textarea name="message" required></textarea></label>
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="check"><input type="checkbox" name="consent" required><span>I agree to my details being used to reply to this enquiry, as set out in the <a href="#privacy">privacy notice</a>.</span></label>
+    <button class="btn" type="submit">Send enquiry</button>
+    <p id="status" role="status"></p>
+  </form>
+</div>
+<div>
+    <img class="card" src="images/card.jpg" width="1050" height="600" alt="Business card of Sheldon Pinto, Real-Estate Consultant, RE/MAX Convictus Baía">
+</div>
+<section id="privacy" class="stack privacy">
+  <h3>Privacy notice</h3>
+  <p>Sheldon Pinto and RE/MAX Convictus Baía use the details you send to answer your enquiry. They are delivered by email through FormSubmit, a third-party form service, and kept only as long as needed to deal with it. To see, correct or delete them, write to sheldonpinto@remax.pt. You can also complain to the Portuguese data protection authority, the CNPD.</p>
+</section>
+</main>
+<footer><div class="wrap">
+  <p>Sheldon Pinto, Real-Estate Consultant<br>
+  RE/MAX Convictus Baía<br>
+  Convictus Baía - Mediação Imobiliária, Lda, AMI 17075<br>
+  Avenida Valbom, Nº 28C, 2750-508 Cascais</p>
+  <p><a href="https://www.instagram.com/sheldon.property.pt/" target="_blank" rel="noopener">Instagram</a><br><a href="https://www.facebook.com/sheldon.property.pt" target="_blank" rel="noopener">Facebook</a></p>
+  <p><a href="contact.html#privacy">Privacy notice</a><br><a href="https://www.livroreclamacoes.pt" target="_blank" rel="noopener">Livro de Reclamações</a></p>
+</div></footer>
+<script>
+const FORM_EMAIL = "sheldonpinto@remax.pt";
+
+const form = document.getElementById("enquiry"), status = document.getElementById("status");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const button = form.querySelector("button");
+  button.disabled = true; status.textContent = "Sending your enquiry...";
+  try {
+    const data = Object.fromEntries(new FormData(form));
+    data._subject = "New property enquiry from " + data.name;
+    const res = await fetch("https://formsubmit.co/ajax/" + FORM_EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(data)
+    });
+    const reply = await res.json();
+    if (!res.ok || String(reply.success) !== "true") throw new Error();
+    form.reset(); status.textContent = "Enquiry sent. Thank you, we will reply by email.";
+  } catch {
+    status.textContent = "Your enquiry was not sent. Please email " + FORM_EMAIL + " instead.";
+  }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
