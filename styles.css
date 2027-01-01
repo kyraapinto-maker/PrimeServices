@@ -16,7 +16,7 @@ a{color:inherit;text-underline-offset:.3em}
 section{padding-top:var(--gap)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1.25rem;flex-wrap:wrap;padding-block:2rem}
 .id{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
-.brand{font-weight:600;text-decoration:none}
+.brand{font-size: 2rem;font-weight:600;text-decoration:none}
 .id img{width:8.5rem;height:auto;display:block;border-left:1px solid var(--line);padding-left:1.25rem;box-sizing:content-box}
 nav{display:flex;gap:2.25rem;font-size:.95rem}
 nav a{text-decoration:none}
