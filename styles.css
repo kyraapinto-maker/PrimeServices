@@ -48,6 +48,17 @@ figcaption{margin-top:1rem;font-size:.9rem;line-height:1.6;color:var(--soft)}
 .gallery-grid figcaption{margin-top:.75rem}
 .close{text-align:center}
 .close p,.close .rule{margin-inline:auto}
+.feature-icon{
+  display:block;
+  width:2rem;
+  height:2rem;
+  margin-bottom:1rem;
+  fill:none;
+  stroke:var(--blue);
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
 
 .contact{display:grid;grid-template-columns:5fr 6fr;gap:clamp(3rem,8vw,8rem);align-items:start;padding-top:clamp(2rem,6vw,5rem)}
 .card{display:block;width:100%;height:auto;border:1px solid var(--line)}
