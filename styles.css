@@ -41,6 +41,11 @@ figcaption{margin-top:1rem;font-size:.9rem;line-height:1.6;color:var(--soft)}
 .statement{font-size:clamp(1.5rem,2.8vw,2.2rem);max-width:52rem}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(2.5rem,6vw,6rem);margin-top:6rem}
 .three p{color:var(--soft);margin-top:.75rem}
+.gallery h2{max-width:40rem}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;margin-top:2rem}
+.gallery-grid figure{min-width:0}
+.gallery-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery-grid figcaption{margin-top:.75rem}
 .close{text-align:center}
 .close p,.close .rule{margin-inline:auto}
 
@@ -62,4 +67,5 @@ form .btn{justify-self:start}
 footer{margin-top:var(--gap);border-top:1px solid var(--line);font-size:.85rem;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem 3rem;padding-block:3rem}
 
-@media (max-width:52rem){.hero,.story,.three,.contact,.pair{grid-template-columns:1fr}.three{margin-top:4rem}}
+@media (max-width:52rem){.hero,.story,.three,.contact,.pair{grid-template-columns:1fr}.three{margin-top:4rem}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:36rem){.gallery-grid{grid-template-columns:1fr}}
