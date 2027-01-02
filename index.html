@@ -8,6 +8,38 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
+
+<!-- SLIDESHOW JAVASCRIPT -->
+<script>
+const shots = [...document.querySelectorAll(".shot")];
+const toggle = document.querySelector(".slide-toggle");
+let turn = 0, timer = null;
+
+// change one frame at a time, skipping any photo that has not loaded
+function advance() {
+  const photos = [...shots[turn++ % shots.length].querySelectorAll("img")];
+  const now = photos.findIndex((p) => p.classList.contains("on"));
+  for (let step = 1; step < photos.length; step++) {
+    const next = photos[(now + step) % photos.length];
+    if (next.complete && next.naturalWidth) {
+      photos[now].classList.remove("on");
+      next.classList.add("on");
+      break;
+    }
+  }
+}
+
+function setPlaying(play) {
+  clearInterval(timer);
+  timer = play ? setInterval(advance, 2000) : null; // milliseconds between changes
+  toggle.textContent = play ? "Pause slideshow" : "Play slideshow";
+}
+
+toggle.addEventListener("click", () => setPlaying(!timer));
+setPlaying(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+</script>
+
+<!-- BODY -->
 <body>
 <header><div class="wrap">
   <div class="id"><a class="brand" href="index.html">Sheldon Pinto</a><img src="images/remax.png" width="204" height="60" alt="RE/MAX Convictus Baía"></div>
@@ -16,9 +48,9 @@
 <main class="wrap">
 <div class="hero">
   <div class="stack">
-    <h1>Find Your Place in Portugal</h1>
+    <h1>Find Your Place In Portugal</h1>
     <div class="rule"></div>
-    <p class="lead">A personal property search with legal support and financing guidance - led by Sheldon Pinto, who brings 30+ years in finance and investing to your decision.</p>
+    <p class="lead">A personal property search with legal support and financing guidance - led by Sheldon, who brings 30+ years in finance and investing to your decision.</p>
     <p><a class="btn" href="contact.html">Tell us about your move</a></p>
   </div>
   <div class="ph arch"><img src="images/Sintra.jpg" width="384" height="484" alt="sintra"></div>
@@ -64,24 +96,39 @@
   </div>
 </section>
 
+<!-- GALLERY -->
 <section class="gallery" aria-labelledby="gallery-title">
-  <h2 id="gallery-title">A glimpse of life in Portugal</h2>
+  <h2 id="gallery-title">Our life in Portugal</h2>
   <div class="gallery-grid">
     <figure>
-      <img src="images/Sintra.jpg" alt="Pink building with bougainvillea-covered balconies in Sintra" loading="lazy">
+      <div class="shot">
+        <img class="on" src="images/Sintra.jpg" alt="Pink building with bougainvillea-covered balconies in Sintra">
+        <img src="images/sintra-2.jpg" alt="Another view of Sintra">
+        <img src="images/sintra-3.jpg" alt="Another view of Sintra">
+      </div>
       <figcaption>Sintra</figcaption>
     </figure>
     <figure>
-      <img src="images/azenhas_do_mar_withPrime.jpg" alt="Cliffside village above the Atlantic Ocean at Azenhas do Mar" loading="lazy">
+      <div class="shot">
+        <img class="on" src="images/azenhas_do_mar_withPrime.jpg" alt="Cliffside village above the Atlantic Ocean at Azenhas do Mar">
+        <img src="images/azenhas-2.jpg" alt="Another view of Azenhas do Mar">
+        <img src="images/azenhas-3.jpg" alt="Another view of Azenhas do Mar">
+      </div>
       <figcaption>Azenhas do Mar</figcaption>
     </figure>
     <figure>
-      <img src="images/forest.jpeg" alt="Shaded forest path surrounded by ferns and tall trees" loading="lazy">
+      <div class="shot">
+        <img class="on" src="images/forest.jpeg" alt="Shaded forest path surrounded by ferns and tall trees">
+        <img src="images/forest-2.jpg" alt="Another view of the forest">
+        <img src="images/forest-3.jpg" alt="Another view of the forest">
+      </div>
       <figcaption>Portugal's green side</figcaption>
     </figure>
   </div>
+  <button class="slide-toggle" type="button">Pause slideshow</button>
 </section>
-  
+
+<!-- CLOSING -->
 <section class="close stack">
   <h2>Your wish list. Our mission.</h2>
   <div class="rule"></div>
